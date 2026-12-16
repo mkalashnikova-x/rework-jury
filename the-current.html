@@ -22,7 +22,8 @@ document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(i+1);if(e.key=
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function fs(){if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
 const r=s.requestFullscreen||s.webkitRequestFullscreen;
-if(r){[...t.children].forEach(im=>im.src=big(im.src));r.call(s)}else window.open(big(t.children[i].src),'_blank')}
+const tab=()=>window.open(big(t.children[i].src),'_blank');
+if(r){try{const q=r.call(s);if(q&&q.then)q.then(()=>[...t.children].forEach(im=>im.src=big(im.src))).catch(tab)}catch(e){tab()}}else tab()}
 f.onclick=e=>{e.stopPropagation();fs()};t.addEventListener('click',fs);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&fsEl())fs()});
 go(0);
